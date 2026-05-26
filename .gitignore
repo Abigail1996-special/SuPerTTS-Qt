@@ -9,3 +9,7 @@ venv/
 env/
 .DS_Store
 Thumbs.db
+
+# 빌드 산출 아이콘
+icon.ico
+icon.png

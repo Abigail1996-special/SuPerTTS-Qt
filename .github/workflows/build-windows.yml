@@ -1,8 +1,5 @@
 name: Build Windows EXE
 
-# PySide6 앱을 GitHub 무료 Windows 러너에서 빌드한다.
-# (PyInstaller는 크로스 컴파일 불가 → Windows에서 빌드해야 함)
-
 on:
   workflow_dispatch:
   push:
@@ -25,10 +22,12 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Build EXE (onefile, windowed)
-        # PySide6 멀티미디어/플러그인 누락 방지를 위해 PySide6 전체 수집
+      - name: Generate app icon
+        run: python make_icon.py
+
+      - name: Build EXE (onefile, windowed, with icon)
         run: |
-          pyinstaller --onefile --windowed --name SuPerTTS --collect-all PySide6 app.py
+          pyinstaller --onefile --windowed --name SuPerTTS --icon icon.ico --collect-all PySide6 app.py
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
